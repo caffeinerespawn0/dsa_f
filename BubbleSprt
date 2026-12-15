@@ -1,0 +1,31 @@
+void bubbleSort(Node* head) {
+
+    if (head == NULL)
+        return;
+
+    bool swapped;
+    Node* end = NULL;
+
+    do {
+        swapped = false;
+
+        Node* p = head;
+
+        while (p->next != end) {
+
+            if (p->data > p->next->data) {
+
+                int temp = p->data;
+                p->data = p->next->data;
+                p->next->data = temp;
+
+                swapped = true;
+            }
+
+            p = p->next;
+        }
+
+        end = p;
+
+    } while (swapped);
+}

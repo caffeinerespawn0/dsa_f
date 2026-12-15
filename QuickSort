@@ -1,0 +1,60 @@
+Node* partition(Node* head, Node* end) {
+
+    int pivot = end->data;
+
+    Node* i = head;
+
+    for (Node* j = head; j != end; j = j->next) {
+
+        if (j->data <= pivot) {
+
+            int temp = i->data;
+            i->data = j->data;
+            j->data = temp;
+
+            i = i->next;
+        }
+    }
+
+    // Put pivot in its correct position
+    int temp = i->data;
+    i->data = end->data;
+    end->data = temp;
+
+    return i;
+}
+Node* quickSort(Node* head, Node* end) {
+
+    if (head == NULL || head == end)
+        return head;
+
+    Node* pivot = partition(head, end);
+
+    // Sort left side
+    if (head != pivot) {
+
+        Node* p = head;
+
+        while (p->next != pivot) {
+            p = p->next;
+        }
+
+        p->next = NULL;
+
+        head = quickSort(head, p);
+
+        // Reconnect left side with pivot
+        Node* tail = head;
+
+        while (tail->next != NULL) {
+            tail = tail->next;
+        }
+
+        tail->next = pivot;
+    }
+
+    // Sort right side
+    pivot->next = quickSort(pivot->next, end);
+
+    return head;
+}

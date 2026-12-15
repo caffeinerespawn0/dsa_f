@@ -23,7 +23,7 @@ void kruskals(int matrix[V][V]){
         int min=999; 
         int a=-1; 
         int b=-1;
-        for(int i=0;i<V;i++){ //bubble sort 
+        for(int i=0;i<V;i++){ //picking up min, w every iteration, same as sorting it
             for(int j=i+1;j<V;j++){
                 if(find(i)!=find(j) && matrix[i][j]<min){ //do not belong to same league then only 
                     min=matrix[i][j]; 

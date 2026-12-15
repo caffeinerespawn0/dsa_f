@@ -1,0 +1,46 @@
+Node* mergeSort(Node* head) {
+
+    // Base case: 0 or 1 node
+    if (head == NULL || head->next == NULL)
+        return head;
+
+    // Find middle
+    Node* slow = head;
+    Node* fast = head->next;
+
+    while (fast != NULL && fast->next != NULL) {
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+
+    // Split into two lists
+    Node* right = slow->next;
+    slow->next = NULL;
+
+    // Recursively sort and merge
+    return merge(
+        mergeSort(head),
+        mergeSort(right)
+    );
+}
+
+Node* merge(Node* a, Node* b) {
+
+    if (a == NULL)
+        return b;
+
+    if (b == NULL)
+        return a;
+
+    if (a->data <= b->data) {
+
+        a->next = merge(a->next, b);
+        return a;
+    }
+
+    else {
+
+        b->next = merge(a, b->next);
+        return b;
+    }
+}

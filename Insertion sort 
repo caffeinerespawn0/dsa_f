@@ -1,0 +1,37 @@
+Node* insertionSort(Node* head) {
+
+    Node* sorted = NULL;
+    Node* cur = head;
+
+    while (cur != NULL) {
+
+        Node* nxt = cur->next;
+
+        // Insert at beginning
+        if (sorted == NULL || cur->data < sorted->data) {
+
+            cur->next = sorted;
+            sorted = cur;
+
+        }
+
+        // Insert somewhere in the middle/end
+        else {
+
+            Node* p = sorted;
+
+            while (p->next != NULL &&
+                   p->next->data < cur->data) {
+
+                p = p->next;
+            }
+
+            cur->next = p->next;
+            p->next = cur;
+        }
+
+        cur = nxt;
+    }
+
+    return sorted;
+}

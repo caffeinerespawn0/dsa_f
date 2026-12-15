@@ -1,0 +1,65 @@
+
+#include<iostream>
+using namespace std;
+
+const int V = 5;
+
+void kahns(int matrix[V][V]) {
+    int indegree[V] = {0};
+    int count = 0;
+
+    // STEP 1: Calculate incoming degree
+    for(int i = 0; i < V; i++) {
+        for(int j = 0; j < V; j++) {
+            if(matrix[i][j] == 1) {
+                indegree[j]++;
+            }
+        }
+    }
+
+    // STEP 2: Process vertices
+    while(count < V) {
+        int u = -1;
+
+        // Find a vertex with indegree 0
+        for(int i = 0; i < V; i++) {
+            if(indegree[i] == 0) {
+                u = i;
+                break;
+            }
+        }
+
+        // Cycle detection
+        if(u == -1) {
+            cout << "Cycle detected!";
+            return;
+        }
+
+        cout << u << " ";
+
+        // Mark as processed
+        indegree[u] = -1;
+        count++;
+
+        // Decrease indegree of its neighbours
+        for(int j = 0; j < V; j++) {
+            if(matrix[u][j] == 1) {
+                indegree[j]--;
+            }
+        }
+    }
+}
+
+int main() {
+    int matrix[V][V] = {
+        {0, 1, 1, 0, 0},
+        {0, 0, 0, 1, 0},
+        {0, 0, 0, 1, 0},
+        {0, 0, 0, 0, 1},
+        {0, 0, 0, 0, 0}
+    };
+
+    kahns(matrix);
+
+    return 0;
+}
